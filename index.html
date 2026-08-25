@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="GridOes Games — indie game developer portfolio and projects.">
+  <meta name="description" content="GridOes Games — games, demos, and downloads.">
   <title>GridOes Games</title>
   <style>
     :root{
-      --bg:#0f1724; /* dark navy */
+      --bg:#0f1724;
       --panel:#0b1220;
       --muted:#98a0b3;
-      --accent:#7dd3fc; /* cyan */
+      --accent:#7dd3fc;
       --glass: rgba(255,255,255,0.03);
       --radius:12px;
       --max-width:1100px;
@@ -39,7 +39,7 @@
     .brand{display:flex;align-items:center;gap:12px}
     .logo{width:48px;height:48px;background:var(--accent);border-radius:10px;display:inline-grid;place-items:center;color:#022; font-weight:700}
     h1{font-size:18px;margin:0}
-    .bio{color:var(--muted);font-size:13px}
+    .site-desc{color:var(--muted);font-size:13px}
 
     nav{display:flex;flex-direction:column;gap:8px;margin-top:6px}
     .nav-link{padding:10px 12px;border-radius:10px;color:var(--accent);text-decoration:none;font-weight:600}
@@ -76,7 +76,6 @@
       .mobile-toggle{display:inline-block}
     }
 
-    /* small touches */
     a{color:inherit}
     .kbd{font-family:monospace;background:#061524;padding:2px 6px;border-radius:6px;font-size:12px;color:var(--accent)}
   </style>
@@ -88,18 +87,18 @@
         <div class="logo">G</div>
         <div>
           <h1>GridOes Games</h1>
-          <div class="bio">Indie dev making tiny, thoughtful games</div>
+          <div class="site-desc">Games • Demos • Downloads</div>
         </div>
       </div>
 
       <nav aria-label="Main navigation">
         <a class="nav-link" href="#projects">Projects</a>
         <a class="nav-link inactive" href="#about">About</a>
-        <a class="nav-link inactive" href="#blog">Blog</a>
-        <a class="nav-link" href="#contact">Contact</a>
+        <a class="nav-link inactive" href="#news">News</a>
+        <a class="nav-link" href="#downloads">Downloads</a>
       </nav>
 
-      <div class="chip">Available for collab</div>
+      <div class="chip">Latest: Demo v0.9</div>
 
       <div class="socials" aria-hidden="false">
         <a class="chip" href="https://twitter.com/" target="_blank" rel="noopener">Twitter</a>
@@ -114,46 +113,45 @@
 
         <section class="hero">
           <div class="hero-left">
-            <h2>Hi — I'm GridOes.</h2>
-            <p class="lead">I build small games and prototypes. I care about tight controls, simple systems, and pixel-perfect feeling.</p>
-            <a class="cta" href="#projects">See projects</a>
+            <h2>Welcome to GridOes Games</h2>
+            <p class="lead">Browse playable demos, downloads, and small experimental projects.</p>
+            <a class="cta" href="#projects">Browse projects</a>
           </div>
           <div class="hero-right" aria-hidden="true">
-            <!-- Placeholder art -->
             <div style="width:160px;height:120px;background:linear-gradient(135deg,var(--accent), #60a5fa);border-radius:12px;display:inline-block"></div>
           </div>
         </section>
 
         <section id="projects" style="margin-top:18px">
-          <h3>Projects</h3>
-          <p class="muted">A few highlights</p>
+          <h3>Featured</h3>
+          <p class="muted">Selected demos and recent releases</p>
           <div class="projects">
             <article class="card">
-              <h3>Project One</h3>
-              <p class="muted">A short description of gameplay and platforms.</p>
+              <h3>Pixel Runner</h3>
+              <p class="muted">An endless runner demo — try the web build.</p>
             </article>
             <article class="card">
-              <h3>Project Two</h3>
-              <p class="muted">Prototype built in a weekend — physics-based puzzler.</p>
+              <h3>Grav Puzzle</h3>
+              <p class="muted">A gravity-based puzzle prototype.</p>
             </article>
             <article class="card">
-              <h3>Game Jam</h3>
-              <p class="muted">Small jam entry with local multiplayer.</p>
+              <h3>Local Jam</h3>
+              <p class="muted">Two-player jam entry; keyboard required.</p>
             </article>
             <article class="card">
-              <h3>Tools & Demos</h3>
-              <p class="muted">Tech demos and experimental tools.</p>
+              <h3>Toolbox</h3>
+              <p class="muted">Utilities and small tech demos.</p>
             </article>
           </div>
         </section>
 
         <section id="about" style="margin-top:26px">
           <h3>About</h3>
-          <p class="muted">I'm an independent developer who likes crafting short, replayable experiences. Based on web and itch.io releases.</p>
+          <p class="muted">GridOes Games is a site showcasing small playable projects and demos. Use the menu to find downloads, demos, and release notes.</p>
         </section>
 
         <footer>
-          Built with ❤️ — <a href="https://github.com/gridoesgames/gridoesgames.github.io" target="_blank" rel="noopener">Source</a>
+          © GridOes Games — <a href="https://github.com/gridoesgames/gridoesgames.github.io" target="_blank" rel="noopener">Source</a>
         </footer>
       </div>
     </main>
@@ -168,7 +166,6 @@
     }
     openBtn.addEventListener('click', toggle);
 
-    // Close sidebar when clicking outside (mobile)
     document.addEventListener('click', (e) => {
       if(window.innerWidth > 800) return;
       if(!sidebar.classList.contains('open')) return;
