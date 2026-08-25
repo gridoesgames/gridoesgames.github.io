@@ -1,1 +1,180 @@
-<h1>lalal</h1>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="GridOes Games — indie game developer portfolio and projects.">
+  <title>GridOes Games</title>
+  <style>
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --panel:#0b1220;
+      --muted:#98a0b3;
+      --accent:#7dd3fc; /* cyan */
+      --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+      --max-width:1100px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,var(--bg), #071127 140%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .app{display:flex;min-height:100vh;align-items:stretch}
+
+    /* Sidebar */
+    .sidebar{
+      width:260px;
+      background:linear-gradient(180deg,var(--panel), rgba(11,18,32,0.85));
+      padding:28px 20px;
+      border-right:1px solid rgba(255,255,255,0.03);
+      display:flex;flex-direction:column;gap:18px;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;background:var(--accent);border-radius:10px;display:inline-grid;place-items:center;color:#022; font-weight:700}
+    h1{font-size:18px;margin:0}
+    .bio{color:var(--muted);font-size:13px}
+
+    nav{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+    .nav-link{padding:10px 12px;border-radius:10px;color:var(--accent);text-decoration:none;font-weight:600}
+    .nav-link.inactive{color:var(--muted);font-weight:500}
+
+    .sidebar .socials{margin-top:auto;display:flex;gap:8px}
+    .chip{background:var(--glass);padding:8px 10px;border-radius:999px;color:var(--muted);font-size:13px}
+
+    /* Main */
+    .main{flex:1;padding:36px;display:flex;flex-direction:column;gap:18px;align-items:center}
+    .container{width:100%;max-width:var(--max-width)}
+    .hero{display:flex;gap:24px;align-items:center}
+    .hero-left{flex:1}
+    .hero h2{margin:0 0 8px 0;font-size:28px}
+    .lead{color:var(--muted);margin:0 0 12px 0}
+    .cta{display:inline-block;background:var(--accent);color:#002029;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .card h3{margin:0 0 6px 0}
+    .muted{color:var(--muted);font-size:13px}
+
+    footer{color:var(--muted);font-size:13px;margin-top:22px;text-align:center}
+
+    /* Responsive */
+    .mobile-toggle{display:none}
+    @media (max-width:800px){
+      .app{flex-direction:column}
+      .sidebar{position:fixed;left:0;top:0;bottom:0;z-index:40;transform:translateX(-100%);transition:transform .22s ease;padding-top:44px}
+      .sidebar.open{transform:translateX(0)}
+      .main{padding:20px}
+      .hero{flex-direction:column;align-items:flex-start}
+      .projects{grid-template-columns:repeat(1,1fr)}
+      .mobile-toggle{display:inline-block}
+    }
+
+    /* small touches */
+    a{color:inherit}
+    .kbd{font-family:monospace;background:#061524;padding:2px 6px;border-radius:6px;font-size:12px;color:var(--accent)}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="logo">G</div>
+        <div>
+          <h1>GridOes Games</h1>
+          <div class="bio">Indie dev making tiny, thoughtful games</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link inactive" href="#about">About</a>
+        <a class="nav-link inactive" href="#blog">Blog</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+
+      <div class="chip">Available for collab</div>
+
+      <div class="socials" aria-hidden="false">
+        <a class="chip" href="https://twitter.com/" target="_blank" rel="noopener">Twitter</a>
+        <a class="chip" href="https://github.com/gridoesgames" target="_blank" rel="noopener">GitHub</a>
+        <a class="chip" href="mailto:hello@gridoesgames.com">Email</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="container">
+        <button class="mobile-toggle kbd" id="openBtn" aria-expanded="false">☰ Menu</button>
+
+        <section class="hero">
+          <div class="hero-left">
+            <h2>Hi — I'm GridOes.</h2>
+            <p class="lead">I build small games and prototypes. I care about tight controls, simple systems, and pixel-perfect feeling.</p>
+            <a class="cta" href="#projects">See projects</a>
+          </div>
+          <div class="hero-right" aria-hidden="true">
+            <!-- Placeholder art -->
+            <div style="width:160px;height:120px;background:linear-gradient(135deg,var(--accent), #60a5fa);border-radius:12px;display:inline-block"></div>
+          </div>
+        </section>
+
+        <section id="projects" style="margin-top:18px">
+          <h3>Projects</h3>
+          <p class="muted">A few highlights</p>
+          <div class="projects">
+            <article class="card">
+              <h3>Project One</h3>
+              <p class="muted">A short description of gameplay and platforms.</p>
+            </article>
+            <article class="card">
+              <h3>Project Two</h3>
+              <p class="muted">Prototype built in a weekend — physics-based puzzler.</p>
+            </article>
+            <article class="card">
+              <h3>Game Jam</h3>
+              <p class="muted">Small jam entry with local multiplayer.</p>
+            </article>
+            <article class="card">
+              <h3>Tools & Demos</h3>
+              <p class="muted">Tech demos and experimental tools.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="about" style="margin-top:26px">
+          <h3>About</h3>
+          <p class="muted">I'm an independent developer who likes crafting short, replayable experiences. Based on web and itch.io releases.</p>
+        </section>
+
+        <footer>
+          Built with ❤️ — <a href="https://github.com/gridoesgames/gridoesgames.github.io" target="_blank" rel="noopener">Source</a>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const openBtn = document.getElementById('openBtn');
+    function toggle(){
+      const open = sidebar.classList.toggle('open');
+      openBtn.setAttribute('aria-expanded', String(open));
+    }
+    openBtn.addEventListener('click', toggle);
+
+    // Close sidebar when clicking outside (mobile)
+    document.addEventListener('click', (e) => {
+      if(window.innerWidth > 800) return;
+      if(!sidebar.classList.contains('open')) return;
+      const withinSidebar = sidebar.contains(e.target) || openBtn.contains(e.target);
+      if(!withinSidebar) sidebar.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
