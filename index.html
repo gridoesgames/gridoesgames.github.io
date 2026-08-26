@@ -3,106 +3,633 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Gri's Stuff — site navigation">
+  <meta name="description" content="Gri's Stuff — games, demos, and downloads.">
+  <meta name="theme-color" content="#000000">
   <title>Gri's Stuff</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia' font-size='16' fill='%23fff'%3EG%3C/text%3E%3C/svg%3E">
   <style>
-    :root{
-      --bg:#0f1724;
-      --panel:#0b1220;
-      --muted:#98a0b3;
-      --accent:#7dd3fc;
-      --glass: rgba(255,255,255,0.03);
-      --max-width:1100px;
+    :root {
+      --black: #070707;
+      --white: #f4f4f1;
+      --ink: #111;
+      --muted: #6d6d6d;
+      --line: rgba(255, 255, 255, 0.14);
+      --line-dark: rgba(0, 0, 0, 0.12);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
       color-scheme: dark;
     }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-      background:linear-gradient(180deg,var(--bg), #071127 140%);
-      color:#e6eef8;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    html, body { min-height: 100%; }
+    body {
+      font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.5;
+      overflow-x: hidden;
     }
-    .app{display:flex;min-height:100vh;align-items:stretch}
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 
-    /* Sidebar */
-    .sidebar{
-      width:260px;
-      background:linear-gradient(180deg,var(--panel), rgba(11,18,32,0.85));
-      padding:28px 20px;
-      border-right:1px solid rgba(255,255,255,0.03);
-      display:flex;flex-direction:column;gap:18px;
+    .skip {
+      position: absolute;
+      left: 16px;
+      top: -40px;
+      z-index: 80;
+      padding: 8px 12px;
+      background: var(--white);
+      color: var(--ink);
     }
-    .brand{display:flex;align-items:center;gap:12px}
-    .logo{width:48px;height:48px;background:var(--accent);border-radius:10px;display:inline-grid;place-items:center;color:#022; font-weight:700}
-    h1{font-size:18px;margin:0}
-    .site-desc{color:var(--muted);font-size:13px}
+    .skip:focus { top: 16px; }
 
-    nav{display:flex;flex-direction:column;gap:8px;margin-top:6px}
-    .nav-link{padding:10px 12px;border-radius:10px;color:var(--accent);text-decoration:none;font-weight:600}
-    .nav-link.inactive{color:var(--muted);font-weight:500}
-
-    .sidebar .socials{margin-top:auto;display:flex;gap:8px}
-    .chip{background:var(--glass);padding:8px 10px;border-radius:999px;color:var(--muted);font-size:13px}
-
-    /* Responsive */
-    .mobile-toggle{display:none}
-    @media (max-width:800px){
-      .app{flex-direction:column}
-      .sidebar{position:fixed;left:0;top:0;bottom:0;z-index:40;transform:translateX(-100%);transition:transform .22s ease;padding-top:44px}
-      .sidebar.open{transform:translateX(0)}
-      .mobile-toggle{display:inline-block}
+    /* Living black → white field */
+    .atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(1000px 700px at 12% -10%, rgba(255, 255, 255, 0.22), transparent 58%),
+        radial-gradient(900px 620px at 108% 18%, rgba(255, 255, 255, 0.16), transparent 52%),
+        radial-gradient(800px 900px at 80% 120%, rgba(255, 255, 255, 0.55), transparent 60%),
+        linear-gradient(165deg, #000 0%, #101010 38%, #8a8a88 78%, #ecece8 100%);
+      animation: drift 28s var(--ease) infinite alternate;
+    }
+    @keyframes drift {
+      from { filter: saturate(0) contrast(1); transform: scale(1); }
+      to { filter: saturate(0) contrast(1.05); transform: scale(1.04); }
+    }
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.18;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .spotlight {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(420px 420px at var(--mx, 50%) var(--my, 30%), rgba(255,255,255,0.14), transparent 60%);
+      transition: background 0.08s linear;
     }
 
-    a{color:inherit}
-    .kbd{font-family:monospace;background:#061524;padding:2px 6px;border-radius:6px;font-size:12px;color:var(--accent)}
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.12) 70%, transparent);
+      border-bottom: 1px solid transparent;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 76px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: -0.03em;
+    }
+    .mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--white);
+      border-radius: 50%;
+      font-family: "Instrument Serif", serif;
+      font-size: 18px;
+    }
+    .brand-name {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .primary-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .primary-nav a {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.72);
+      position: relative;
+    }
+    .primary-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s var(--ease);
+    }
+    .primary-nav a:hover,
+    .primary-nav a:focus-visible {
+      color: var(--white);
+    }
+    .primary-nav a:hover::after,
+    .primary-nav a:focus-visible::after { transform: scaleX(1); }
+    .menu-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      gap: 6px;
+    }
+    .menu-btn span {
+      display: block;
+      width: 20px;
+      height: 1px;
+      background: var(--white);
+      transition: transform 0.3s var(--ease), opacity 0.2s;
+    }
+    body.nav-open .menu-btn span:first-child { transform: translateY(3.5px) rotate(45deg); }
+    body.nav-open .menu-btn span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+    /* Hero */
+    .hero {
+      min-height: calc(100svh - 76px);
+      display: grid;
+      align-items: end;
+      padding: 48px 0 72px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 18vh;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.62);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      backdrop-filter: blur(10px);
+    }
+    .chip i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--white);
+      box-shadow: 0 0 0 4px rgba(255,255,255,0.12);
+    }
+    h1 {
+      font-family: "Instrument Serif", serif;
+      font-weight: 400;
+      font-size: clamp(72px, 16vw, 188px);
+      line-height: 0.82;
+      letter-spacing: -0.045em;
+      mix-blend-mode: difference;
+    }
+    h1 em {
+      font-style: italic;
+      display: block;
+      padding-left: 0.18em;
+    }
+    .hero-foot {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: end;
+      margin-top: 48px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    .lede {
+      max-width: 460px;
+      font-size: clamp(18px, 2vw, 22px);
+      color: rgba(255,255,255,0.78);
+    }
+    .cta-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: transform 0.35s var(--ease), background 0.35s var(--ease), color 0.35s var(--ease);
+    }
+    .btn.solid {
+      background: var(--white);
+      color: var(--ink);
+    }
+    .btn.ghost {
+      border: 1px solid var(--line);
+      color: var(--white);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.ghost:hover { background: rgba(255,255,255,0.08); }
+
+    /* Panels */
+    section {
+      padding: 96px 0;
+    }
+    .panel {
+      background: rgba(0,0,0,0.38);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: clamp(28px, 5vw, 56px);
+      backdrop-filter: blur(18px);
+    }
+    .section-kicker {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-family: "Instrument Serif", serif;
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+      margin-bottom: 28px;
+    }
+
+    .project-list { display: grid; }
+    .project {
+      display: grid;
+      grid-template-columns: 72px 1fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 26px 0;
+      border-top: 1px solid var(--line);
+      transition: padding 0.35s var(--ease);
+    }
+    .project:last-child { border-bottom: 1px solid var(--line); }
+    .project:hover { padding-left: 8px; }
+    .idx {
+      font-family: "Instrument Serif", serif;
+      font-size: 28px;
+      color: rgba(255,255,255,0.38);
+    }
+    .project h3 {
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+    .project p {
+      color: rgba(255,255,255,0.58);
+      font-size: 15px;
+      margin-top: 4px;
+    }
+    .tag {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      white-space: nowrap;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+    }
+    .about-copy {
+      font-size: 18px;
+      color: rgba(255,255,255,0.78);
+      display: grid;
+      gap: 16px;
+    }
+    .facts {
+      display: grid;
+      gap: 0;
+    }
+    .facts div {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+      font-size: 15px;
+    }
+    .facts div:last-child { border-bottom: 1px solid var(--line); }
+    .facts dt { color: rgba(255,255,255,0.5); }
+    .facts dd { font-weight: 500; }
+
+    .news {
+      display: grid;
+      gap: 0;
+    }
+    .news article {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 24px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+    }
+    .news article:last-child { border-bottom: 1px solid var(--line); }
+    time {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .downloads {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .download {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      transition: background 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+    .download:hover {
+      background: rgba(255,255,255,0.06);
+      transform: translateY(-2px);
+    }
+    .download h3 { font-size: 17px; font-weight: 600; }
+    .download p { color: rgba(255,255,255,0.55); font-size: 14px; margin-top: 4px; }
+    .arrow {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    footer {
+      padding: 28px 0 48px;
+    }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: rgba(255,255,255,0.5);
+      font-size: 13px;
+    }
+    .socials { display: flex; gap: 18px; }
+    .socials a:hover { color: var(--white); }
+
+    @media (max-width: 800px) {
+      .menu-btn { display: grid; }
+      .primary-nav {
+        position: fixed;
+        inset: 76px 16px auto;
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 22px;
+        background: rgba(8,8,8,0.92);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        backdrop-filter: blur(20px);
+      }
+      body.nav-open .primary-nav { display: flex; }
+      .hero-top { margin-bottom: 10vh; }
+      .hero-foot,
+      .split,
+      .downloads,
+      .news article,
+      .project {
+        grid-template-columns: 1fr;
+      }
+      .cta-row { justify-content: flex-start; }
+      .tag { display: none; }
+      .foot { flex-direction: column; align-items: flex-start; }
+      h1 { font-size: clamp(64px, 22vw, 112px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .atmosphere { animation: none; }
+      * { transition: none !important; }
+    }
   </style>
 </head>
 <body>
-  <div class="app">
-    <aside class="sidebar" id="sidebar">
-      <div class="brand">
-        <div class="logo">Gri</div>
-        <div>
-          <h1>Gri's Stuff</h1>
-          <div class="site-desc">Stuff • Demos • Downloads</div>
+  <a class="skip" href="#projects">Skip to content</a>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="spotlight" aria-hidden="true"></div>
+
+  <header>
+    <div class="wrap nav-bar">
+      <a class="brand" href="#">
+        <span class="mark">G</span>
+        <span class="brand-name">Gri's Stuff</span>
+      </a>
+      <nav class="primary-nav" id="nav" aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#news">News</a>
+        <a href="#downloads">Downloads</a>
+      </nav>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div>
+        <div class="hero-top">
+          <p class="eyebrow">Stuff · Demos · Downloads</p>
+          <span class="chip"><i></i> Latest: Demo v0.9</span>
+        </div>
+        <h1>Gri's <em>Stuff</em></h1>
+        <div class="hero-foot">
+          <p class="lede">A small, carefully kept shelf of games, experiments, and files worth opening twice.</p>
+          <div class="cta-row">
+            <a class="btn solid" href="#projects">See projects</a>
+            <a class="btn ghost" href="https://github.com/gridoesgames" target="_blank" rel="noopener">GitHub</a>
+          </div>
         </div>
       </div>
+    </section>
 
-      <nav aria-label="Main navigation">
-        <a class="nav-link" href="#projects">Projects</a>
-        <a class="nav-link inactive" href="#about">About</a>
-        <a class="nav-link inactive" href="#news">News</a>
-        <a class="nav-link" href="#downloads">Downloads</a>
-      </nav>
-
-      <div class="chip">Latest: Demo v0.9</div>
-
-      <div class="socials" aria-hidden="false">
-        <a class="chip" href="https://twitter.com/" target="_blank" rel="noopener">Twitter</a>
-        <a class="chip" href="https://github.com/gridoesgames" target="_blank" rel="noopener">GitHub</a>
-        <a class="chip" href="mailto:hello@gridoesgames.com">Email</a>
+    <section id="projects">
+      <div class="wrap panel">
+        <p class="section-kicker">01 — Work</p>
+        <h2>On the table.</h2>
+        <div class="project-list">
+          <article class="project">
+            <span class="idx">01</span>
+            <div>
+              <h3>Demo v0.9</h3>
+              <p>The current build. Rough edges welcome, curiosity required.</p>
+            </div>
+            <span class="tag">Playable</span>
+          </article>
+          <article class="project">
+            <span class="idx">02</span>
+            <div>
+              <h3>Experiments</h3>
+              <p>Short-form prototypes, systems tests, and things that may never ship.</p>
+            </div>
+            <span class="tag">In progress</span>
+          </article>
+          <article class="project">
+            <span class="idx">03</span>
+            <div>
+              <h3>Archives</h3>
+              <p>Older builds and leftovers, kept here so they don't vanish.</p>
+            </div>
+            <span class="tag">Soon</span>
+          </article>
+        </div>
       </div>
-    </aside>
+    </section>
 
-    <!-- Main content intentionally removed per request -->
-    <main aria-hidden="true"></main>
-  </div>
+    <section id="about">
+      <div class="wrap panel">
+        <p class="section-kicker">02 — About</p>
+        <div class="split">
+          <h2>Made slowly, published when it's ready.</h2>
+          <div>
+            <div class="about-copy">
+              <p>Gri's Stuff is a personal index for games and other work in progress. Not a studio site. Not a storefront. Just the pieces that should live somewhere public.</p>
+              <p>If something here is unfinished, that's on purpose.</p>
+            </div>
+            <dl class="facts">
+              <div><dt>Focus</dt><dd>Games &amp; demos</dd></div>
+              <div><dt>Status</dt><dd>Demo v0.9</dd></div>
+              <div><dt>Presence</dt><dd>GitHub + here</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="wrap panel">
+        <p class="section-kicker">03 — Notes</p>
+        <h2>Latest.</h2>
+        <div class="news">
+          <article>
+            <time datetime="2026-08-26">Aug 26, 2026</time>
+            <div>
+              <h3>Site, rewritten</h3>
+              <p>New home in black and white. Same name, less noise.</p>
+            </div>
+          </article>
+          <article>
+            <time datetime="2026-08-01">Aug 2026</time>
+            <div>
+              <h3>Demo v0.9</h3>
+              <p>Current public build. More soon, or whenever it's actually good.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads">
+      <div class="wrap panel">
+        <p class="section-kicker">04 — Files</p>
+        <h2>Downloads.</h2>
+        <div class="downloads">
+          <a class="download" href="#downloads">
+            <div>
+              <h3>Demo v0.9</h3>
+              <p>Latest public build · coming to this page</p>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="download" href="https://github.com/gridoesgames" target="_blank" rel="noopener">
+            <div>
+              <h3>Source</h3>
+              <p>Whatever's fit to share lives on GitHub</p>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p>© 2026 Gri's Stuff</p>
+      <div class="socials">
+        <a href="https://twitter.com/" target="_blank" rel="noopener">Twitter</a>
+        <a href="https://github.com/gridoesgames" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:hello@gridoesgames.com">Email</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const sidebar = document.getElementById('sidebar');
-    const openBtn = document.querySelector('.mobile-toggle');
-    function toggle(){
-      sidebar.classList.toggle('open');
-    }
-    if(openBtn) openBtn.addEventListener('click', toggle);
-
-    document.addEventListener('click', (e) => {
-      if(window.innerWidth > 800) return;
-      if(!sidebar.classList.contains('open')) return;
-      const withinSidebar = sidebar.contains(e.target) || (openBtn && openBtn.contains(e.target));
-      if(!withinSidebar) sidebar.classList.remove('open');
+    const menuBtn = document.getElementById("menu-btn");
+    const nav = document.getElementById("nav");
+    menuBtn.addEventListener("click", () => {
+      const open = document.body.classList.toggle("nav-open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        document.body.classList.remove("nav-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const root = document.documentElement;
+    window.addEventListener("pointermove", (event) => {
+      root.style.setProperty("--mx", event.clientX + "px");
+      root.style.setProperty("--my", event.clientY + "px");
+    }, { passive: true });
   </script>
 </body>
 </html>
